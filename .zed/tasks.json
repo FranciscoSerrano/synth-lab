@@ -14,6 +14,14 @@
     "reveal": "no_focus"
   },
   {
+    "label": "plugin: render + play Hello engine",
+    "command": "cmake",
+    "args": ["--build", "--preset", "dev", "--target", "play_hello_render"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "reveal": "no_focus"
+  },
+  {
     "label": "plugin: build Study Hello standalone",
     "command": "cmake",
     "args": ["--build", "--preset", "dev", "--target", "StudyHello_Standalone"],

@@ -8,7 +8,10 @@
 #   StudyHello_Standalone   the app, the main debug target
 #   StudyHello_AU           the AU, copied to ~/Library/Audio/Plug-Ins/Components after build
 #   StudyHello_Tests        Catch2 tests from ./tests (if the folder has any .cpp)
-# Sources are globbed from ./source, assets (if any) from ./assets.
+#   hello_engine            the JUCE-free engine from ./engine (static lib, or header-only)
+#   hello_render            study program from ./render/main.cpp, plus play_hello_render
+# Sources are globbed from ./source, assets (if any) from ./assets. juce_dsp is
+# deliberately not linked: the DSP is ours.
 
 function(synthlab_add_plugin)
     cmake_parse_arguments(ARG "SYNTH" "NAME;CODE" "" ${ARGN})
@@ -19,6 +22,7 @@ function(synthlab_add_plugin)
     set(target "Study${ARG_NAME}")
     set(shared "${target}_Shared")
     string(TOLOWER "${ARG_NAME}" lower)
+    set(engine "${lower}_engine")
     set(dir "${CMAKE_CURRENT_SOURCE_DIR}")
 
     if (ARG_SYNTH)
@@ -60,12 +64,32 @@ function(synthlab_add_plugin)
         melatonin_inspector
         juce_audio_utils
         juce_audio_processors
-        juce_dsp
         juce_gui_basics
         juce_gui_extra
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+    # The engine: plain C++23, no JUCE (ticket 10). Shared by the plugin, its tests
+    # and the render program.
+    file(GLOB engine_sources CONFIGURE_DEPENDS "${dir}/engine/*.cpp")
+    if (engine_sources)
+        add_library(${engine} STATIC ${engine_sources})
+        target_include_directories(${engine} PUBLIC "${dir}/engine")
+        target_compile_features(${engine} PUBLIC cxx_std_23)
+        target_compile_options(${engine} PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
+        target_link_libraries(${shared} INTERFACE ${engine})
+    elseif (EXISTS "${dir}/engine")
+        add_library(${engine} INTERFACE)
+        target_include_directories(${engine} INTERFACE "${dir}/engine")
+        target_compile_features(${engine} INTERFACE cxx_std_23)
+        target_link_libraries(${shared} INTERFACE ${engine})
+    endif ()
+
+    if (EXISTS "${dir}/render/main.cpp" AND TARGET ${engine})
+        study_program(${lower}_render "${dir}/render/main.cpp")
+        target_link_libraries(${lower}_render PRIVATE ${engine})
+    endif ()
 
     file(GLOB asset_files "${dir}/assets/*")
     list(FILTER asset_files EXCLUDE REGEX "/\\.DS_Store$")

@@ -24,6 +24,7 @@ option(SYNTHLAB_PLUGINS "Configure the JUCE plugins (slower first configure)" ON
 # Defines pamplejuce_* functions and fetches Catch2 once for every test target.
 include(PamplejuceFunctions)
 
+set(SYNTHLAB_RENDER_DIR "${CMAKE_BINARY_DIR}/renders")
 add_subdirectory(study)
 
 if (SYNTHLAB_PLUGINS)

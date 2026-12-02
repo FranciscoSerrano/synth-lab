@@ -26,6 +26,7 @@ cmake --preset dev                        # Ninja, Debug, ./build, compile_comma
 
 ```sh
 cmake --build --preset dev --target play_hello_sine        # build, render build/renders/hello_sine.wav, play it
+cmake --build --preset dev --target play_hello_render      # the Hello engine, rendered without JUCE
 cmake --build --preset dev --target StudyHello_Standalone  # build the standalone app
 open "build/plugins/hello/StudyHello_artefacts/Debug/Standalone/Study Hello.app"
 cmake --build --preset dev --target StudyHello_AU          # build + copy to ~/Library/Audio/Plug-Ins/Components
@@ -47,9 +48,16 @@ study/
   hello_sine/           the smallest study program
   CMakeLists.txt        study_program(<name> sources...) -> <name> and play_<name>
 plugins/
-  hello/                empty pass-through plugin; copy it to start a tutorial
+  hello/                template plugin: copy it to start a tutorial
+    engine/             params.h + Engine: plain C++, no JUCE (hello_engine)
+    source/             the JUCE wrapper: APVTS built from params.h, generic editor
+    render/main.cpp     study program driving the engine (play_hello_render)
+    tests/              Catch2: engine tests + plugin tests
 gen/                    Max for Live devices and .genexpr files
 ```
+
+The engine is kept free of JUCE on purpose: JUCE only wraps it (plugin formats, parameters,
+UI). `juce_dsp` is not linked; we write the DSP ourselves.
 
 ## Adding things
 
@@ -57,7 +65,8 @@ gen/                    Max for Live devices and .genexpr files
   `study_program(<name> <name>/main.cpp)` to `study/CMakeLists.txt`.
 - **Plugin:** copy `plugins/hello` to `plugins/<name>`, change `NAME` and `CODE` (4 characters, at least one
   uppercase, unique) in its `CMakeLists.txt`, add `SYNTH` for an instrument, and add `add_subdirectory(<name>)`
-  to `plugins/CMakeLists.txt`.
+  to `plugins/CMakeLists.txt`. Rename the `hello` namespace in `engine/`. Each tutorial chapter ends at a git
+  tag `<name>-NN`.
 
 ## Uninstalling a plugin
 

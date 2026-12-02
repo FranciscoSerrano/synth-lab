@@ -8,9 +8,9 @@ target_include_directories(study_common INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/c
 target_compile_features(study_common INTERFACE cxx_std_23)
 target_compile_options(study_common INTERFACE -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
 
-set(SYNTHLAB_RENDER_DIR "${CMAKE_BINARY_DIR}/renders")
 file(MAKE_DIRECTORY "${SYNTHLAB_RENDER_DIR}")
 
+# Also used by synthlab_add_plugin for each plugin's render program.
 function(study_program name)
     add_executable(${name} ${ARGN})
     target_link_libraries(${name} PRIVATE study_common)
