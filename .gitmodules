@@ -1,0 +1,9 @@
+[submodule "external/JUCE"]
+	path = external/JUCE
+	url = https://github.com/juce-framework/JUCE.git
+[submodule "external/cmake-includes"]
+	path = external/cmake-includes
+	url = https://github.com/sudara/cmake-includes.git
+[submodule "external/melatonin_inspector"]
+	path = external/melatonin_inspector
+	url = https://github.com/sudara/melatonin_inspector.git

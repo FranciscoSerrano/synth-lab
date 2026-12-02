@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Debug Study Hello standalone",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": "plugin: build Study Hello standalone",
+    "program": "$ZED_WORKTREE_ROOT/build/plugins/hello/StudyHello_artefacts/Debug/Standalone/Study Hello.app/Contents/MacOS/Study Hello",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Debug hello_sine",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": {
+      "command": "cmake",
+      "args": ["--build", "--preset", "dev", "--target", "hello_sine"],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "program": "$ZED_WORKTREE_ROOT/build/study/hello_sine",
+    "args": ["$ZED_WORKTREE_ROOT/build/renders/hello_sine.wav"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

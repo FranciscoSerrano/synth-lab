@@ -1,0 +1,3 @@
+# clangd finds build/compile_commands.json on its own; this makes it explicit.
+CompileFlags:
+  CompilationDatabase: build

@@ -1,0 +1,42 @@
+[
+  {
+    "label": "cmake: configure",
+    "command": "cmake",
+    "args": ["--preset", "dev"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "study: render + play hello_sine",
+    "command": "cmake",
+    "args": ["--build", "--preset", "dev", "--target", "play_hello_sine"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "reveal": "no_focus"
+  },
+  {
+    "label": "plugin: build Study Hello standalone",
+    "command": "cmake",
+    "args": ["--build", "--preset", "dev", "--target", "StudyHello_Standalone"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "plugin: run Study Hello standalone",
+    "command": "cmake --build --preset dev --target StudyHello_Standalone && open \"build/plugins/hello/StudyHello_artefacts/Debug/Standalone/Study Hello.app\"",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "plugin: build + install Study Hello AU",
+    "command": "cmake",
+    "args": ["--build", "--preset", "dev", "--target", "StudyHello_AU"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  },
+  {
+    "label": "test: all",
+    "command": "cmake --build --preset dev && ctest --preset dev",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all"
+  }
+]
