@@ -1,0 +1,23 @@
+#!/bin/sh
+# clip: copy a study render into the vault as a 16-bit PCM clip (ticket 08: clips are
+# 16-bit, 48 kHz, at most 5 s). Usage:
+#
+#   tools/clip build/renders/quantize-8bit.wav 01-quantize-8bit
+#
+# The destination folder can be overridden with SYNTHLAB_CLIPS.
+set -eu
+
+if [ $# -ne 2 ]; then
+    echo "usage: tools/clip <render.wav> <clip-name-without-extension>" >&2
+    exit 64
+fi
+
+dest="${SYNTHLAB_CLIPS:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/Personal Knowledge Graph/Music/Development/Concepts/_audio}"
+mkdir -p "$dest"
+
+out="$dest/$2.wav"
+afconvert -f WAVE -d LEI16@48000 "$1" "$out"
+
+seconds=$(afinfo "$out" | awk '/estimated duration/ { print $3 }')
+echo "$out (${seconds} s)"
+awk -v s="$seconds" 'BEGIN { if (s > 5.0) { print "warning: longer than 5 s" > "/dev/stderr" } }'

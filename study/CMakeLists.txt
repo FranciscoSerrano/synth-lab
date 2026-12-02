@@ -26,3 +26,8 @@ function(study_program name)
 endfunction()
 
 study_program(hello_sine hello_sine/main.cpp)
+
+# Concepts Part 0 (one folder per concept note: study/NN_<slug>/)
+study_program(quantize 01_sampling/quantize.cpp)
+study_program(nyquist_sweep 01_sampling/nyquist_sweep.cpp)
+study_program(zipper 04_smoothing/zipper.cpp)

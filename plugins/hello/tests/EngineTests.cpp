@@ -54,3 +54,32 @@ TEST_CASE ("Gain smoothing settles on the target", "[engine]")
     CHECK (left.front() > 0.5f); // no instant jump
     CHECK (left.back() == Catch::Approx (0.1f).margin (1e-4));
 }
+
+// Real-time rule (Concepts note 02): hosts may call process() with any block size up
+// to the one given to prepare(), including 1 and sizes that change every call. The
+// output must not depend on how the audio was chopped into blocks.
+TEST_CASE ("Output does not depend on block size", "[engine][realtime]")
+{
+    auto renderInBlocks = [] (std::initializer_list<int> pattern) {
+        hello::Engine engine;
+        engine.prepare (48000.0, 512);
+        engine.setParam (hello::ParamId::gain, -12.0f);
+
+        std::vector<float> left (4800, 1.0f), right (4800, 1.0f);
+        int start = 0;
+        while (start < static_cast<int> (left.size()))
+            for (int size : pattern)
+            {
+                const int n = std::min (size, static_cast<int> (left.size()) - start);
+                if (n <= 0)
+                    break;
+                engine.process (left.data() + start, right.data() + start, n);
+                start += n;
+            }
+        return left;
+    };
+
+    const auto reference = renderInBlocks ({ 512 });
+    CHECK (renderInBlocks ({ 1 }) == reference);
+    CHECK (renderInBlocks ({ 7, 64, 1, 300 }) == reference);
+}

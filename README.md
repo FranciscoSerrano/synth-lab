@@ -45,8 +45,11 @@ cmake/SynthLabPlugin.cmake   synthlab_add_plugin(): "Study <Name>" by Sisko, Sta
 external/               git submodules, pinned to pamplejuce ca3cae0: JUCE, cmake-includes, melatonin_inspector
 study/
   common/wav_writer.h   32-bit float WAV writer
+  common/study.h        A/B variant paths, joining clips, dB helper
   hello_sine/           the smallest study program
+  NN_<slug>/            one folder per concept note (01_sampling, 04_smoothing, ...)
   CMakeLists.txt        study_program(<name> sources...) -> <name> and play_<name>
+tools/clip              render -> 16-bit clip in the vault's Concepts/_audio/
 plugins/
   hello/                template plugin: copy it to start a tutorial
     engine/             params.h + Engine: plain C++, no JUCE (hello_engine)
